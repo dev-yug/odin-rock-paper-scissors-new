@@ -6,9 +6,9 @@ function getComputerChoice() {
     const randomNumber = Math.random(); // returns a float between 0-0.999
     if (randomNumber < 1 / 3) {
         return "rock";
-    }    
+    }
     else if (randomNumber < 2 / 3) {
-        return "paper"
+        return "paper";
     }
     else {
         return "scissors";
@@ -25,46 +25,54 @@ function getHumanChoice() {
     return choice;
 }
 
-// Step 4: Score variables pseudocode
-// 1. Declare a variable named humanScore and initialize it to 0
-// 2. Declare a variable named computerScore and initialize it to 0
+// Step 6: playGame pseudocode
+// 1. Define a function named playGame()
+// 2. Declare humanScore and computerScore as 0 inside playGame
+// 3. Define playRound(humanChoice, computerChoice) inside playGame and update scores
+// 4. Run 5 rounds, getting fresh human and computer choices each round
+// 5. Compare final scores and log the overall winner or a tie
 
-let humanScore = 0;
-let computerScore = 0;
+function playGame() {
+    let humanScore = 0;
+    let computerScore = 0;
 
-// Step 5: playRound pseudocode
-// 1. Define a function named playRound(humanChoice, computerChoice)
-// 2. Convert humanChoice to lowercase so casing does not matter
-// 3. Compare humanChoice and computerChoice to find a tie, human win, or computer win
-// 4. Increment humanScore or computerScore by 1 when someone wins
-// 5. Log the round result to the console
+    function playRound(humanChoice, computerChoice) {
+        const human = humanChoice.toLowerCase();
+        if (human === computerChoice) {
+            console.log(`It's a tie! Both chose ${human}.`);
+            return;
+        }
 
-function playRound(humanChoice, computerChoice) {
-    const human = humanChoice.toLowerCase();
-    if (human === computerChoice) {
-    console.log(`It's a tie! Both chose ${human}.`);
-    return;
-  }
+        const humanWins =
+            (human === "rock" && computerChoice === "scissors") ||
+            (human === "paper" && computerChoice === "rock") ||
+            (human === "scissors" && computerChoice === "paper");
 
-  const humanWins =
-    (human === "rock" && computerChoice === "scissors") ||
-    (human === "paper" && computerChoice === "rock") ||
-    (human === "scissors" && computerChoice === "paper");
+        if (humanWins) { // boolean --> true / false
+            humanScore += 1;
+            console.log(`You win! ${human} beats ${computerChoice}.`);
+        } else {
+            computerScore += 1;
+            console.log(`You lose! ${computerChoice} beats ${human}.`);
+        }
+    }
 
-  if (humanWins) { // bolian --> true / false
-    humanScore += 1;
-    console.log(`You win! ${human} beats ${computerChoice}.`);
-  } else {
-    computerScore += 1;
-    console.log(`You lose! ${computerChoice} beats ${human}.`);
-  }
-    
+    for (let round = 1; round <= 5; round += 1) {
+        console.log(`--- Round ${round} ---`);
+        const humanSelection = getHumanChoice();
+        const computerSelection = getComputerChoice();
+        playRound(humanSelection, computerSelection);
+    }
+
+    console.log(`Final Score -> You: ${humanScore} | Computer: ${computerScore}`);
+
+    if (humanScore > computerScore) {
+        console.log("Congratulations! You won the game!");
+    } else if (computerScore > humanScore) {
+        console.log("Game over! The computer won the game.");
+    } else {
+        console.log("The game ended in a tie!");
+    }
 }
 
-// test
-
-const humanSelection = getHumanChoice(); // i.e "rock"
-const computerSelection = getComputerChoice(); // i.e "paper"
-
-playRound(humanSelection, computerSelection); // i.e rock, paper
-console.log("Scores:", { humanScore, computerScore });
+playGame();
