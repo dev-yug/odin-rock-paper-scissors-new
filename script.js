@@ -24,7 +24,6 @@ function getHumanChoice() {
     const choice = prompt("Choose rock, paper, or scissors:");
     return choice;
 }
-console.log(getHumanChoice());
 
 // Step 4: Score variables pseudocode
 // 1. Declare a variable named humanScore and initialize it to 0
@@ -32,3 +31,40 @@ console.log(getHumanChoice());
 
 let humanScore = 0;
 let computerScore = 0;
+
+// Step 5: playRound pseudocode
+// 1. Define a function named playRound(humanChoice, computerChoice)
+// 2. Convert humanChoice to lowercase so casing does not matter
+// 3. Compare humanChoice and computerChoice to find a tie, human win, or computer win
+// 4. Increment humanScore or computerScore by 1 when someone wins
+// 5. Log the round result to the console
+
+function playRound(humanChoice, computerChoice) {
+    const human = humanChoice.toLowerCase();
+    if (human === computerChoice) {
+    console.log(`It's a tie! Both chose ${human}.`);
+    return;
+  }
+
+  const humanWins =
+    (human === "rock" && computerChoice === "scissors") ||
+    (human === "paper" && computerChoice === "rock") ||
+    (human === "scissors" && computerChoice === "paper");
+
+  if (humanWins) { // bolian --> true / false
+    humanScore += 1;
+    console.log(`You win! ${human} beats ${computerChoice}.`);
+  } else {
+    computerScore += 1;
+    console.log(`You lose! ${computerChoice} beats ${human}.`);
+  }
+    
+}
+
+// test
+
+const humanSelection = getHumanChoice(); // i.e "rock"
+const computerSelection = getComputerChoice(); // i.e "paper"
+
+playRound(humanSelection, computerSelection); // i.e rock, paper
+console.log("Scores:", { humanScore, computerScore });
