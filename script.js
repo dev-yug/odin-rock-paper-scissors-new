@@ -14,3 +14,15 @@ function getComputerChoice() {
         return "scissors";
     }
 }
+
+// Step 3: getHumanChoice pseudocode
+// 1. Create a function named getHumanChoice
+// 2. Ask the user to choose rock, paper, or scissors using prompt()
+// 3. Store the user's input in a variable
+// 4. Return the variable
+function getHumanChoice() {
+    const choice = prompt("Choose rock, paper, or scissors:");
+    return choice;
+}
+console.log(getHumanChoice());
+
