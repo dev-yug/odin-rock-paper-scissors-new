@@ -2,6 +2,25 @@
 let humanScore = 0;
 let computerScore = 0;
 
+const roundResultDiv = document.querySelector("#round-result");
+const scoreDiv = document.querySelector("#score");
+const winnerDiv = document.querySelector("#winner");
+
+
+function updateScoreDisplay() {
+    // Update the running score on the page
+    scoreDiv.textContent = `You: ${humanScore} | Computer: ${computerScore}`;
+}
+
+function checkWinner() {
+    // Announce the winner once someone reaches 5 points
+    if (humanScore === 5) {
+        winnerDiv.textContent = "Congratulations! You won the game!";
+    } else if (computerScore === 5) {
+        winnerDiv.textContent = "Game over! The computer won the game.";
+    }
+}
+
 function getComputerChoice() {
     // Pick a random choice for the computer
     const randomNumber = Math.random();
@@ -15,11 +34,15 @@ function getComputerChoice() {
 }
 
 function playRound(humanChoice, computerChoice) {
+    if (humanScore === 5 || computerScore === 5) {
+        return;
+    }
+
     // Compare choices and update the score
     const human = humanChoice.toLowerCase();
 
     if (human === computerChoice) {
-        console.log(`It's a tie! Both chose ${human}.`);
+        roundResultDiv.textContent = `It's a tie! Both chose ${human}.`;
         return;
     }
 
@@ -30,11 +53,14 @@ function playRound(humanChoice, computerChoice) {
 
     if (humanWins) {
         humanScore += 1;
-        console.log(`You win! ${human} beats ${computerChoice}.`);
+        roundResultDiv.textContent = `You win! ${human} beats ${computerChoice}.`;
     } else {
         computerScore += 1;
-        console.log(`You lose! ${computerChoice} beats ${human}.`);
+        roundResultDiv.textContent = `You lose! ${computerChoice} beats ${human}.`;
     }
+
+    updateScoreDisplay();
+    checkWinner();
 }
 
 const rockBtn = document.querySelector("#rock");
